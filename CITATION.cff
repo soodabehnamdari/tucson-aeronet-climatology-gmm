@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the related paper and identify the code revision you used."
+title: "Tucson aerosol climatology and Gaussian mixture models"
+type: software
+authors:
+  - family-names: Namdari
+    given-names: Soodabeh
+repository-code: "https://github.com/soodabehnamdari/tucson-aeronet-climatology-gmm"
+preferred-citation:
+  type: article
+  title: "Long-term remotely sensed aerosol climatology and volume size distribution regime classification in Tucson, Arizona"
+  authors:
+    - family-names: Namdari
+      given-names: Soodabeh
+    - family-names: Roychoudhury
+      given-names: Chayan
+    - family-names: Arellano
+      given-names: Aviel W.
+    - family-names: Robinson
+      given-names: Ellis S.
+    - family-names: Arellano
+      given-names: Avelino F.
+    - family-names: Sorooshian
+      given-names: Armin
+  journal: Atmospheric Environment
+  year: 2026
+  start: 122524
+  doi: "10.1016/j.atmosenv.2026.122524"

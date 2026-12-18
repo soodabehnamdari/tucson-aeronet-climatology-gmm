@@ -1,6 +1,14 @@
 # Inputs and methods
 
-The source set is the standalone Python files in the author's main folder, modified April–July 2026. Notebook experiments and older variants are excluded. These scripts may differ from a later manuscript revision. Confirm the intended version before citing or releasing.
+The source set comprises standalone Python scripts from April–July 2026. Notebook experiments and older variants are excluded.
+
+## Comparison with the paper
+
+[Namdari et al. (2026)](https://doi.org/10.1016/j.atmosenv.2026.122524) describe full, fine and coarse VSD fits using PCA with 99% retained variance. The scripts follow this design and separate the modes at 0.439 µm, close to the paper's rounded 0.44 µm. The 0.439173 µm bin is in the coarse subset in the code.
+
+The study reports complete 22-bin observations. All rows in the locally checked merged workbook had 22 finite positive values. The scripts also accept some incomplete rows and impute missing bins, so check completeness on replacement inputs.
+
+The paper compared 2–10 components using BIC and curvature and chose four for comparability. These scripts minimize BIC over 2–4. The local fits also selected four, but they do not reproduce the wider diagnostic in Table S2 and Figure S2. Matching component counts alone cannot verify assignments. The repository excludes trajectory calculations, cutoff sensitivity experiments and upstream merges. Script figure numbers are internal labels.
 
 ## Seasonal analysis
 

@@ -2,6 +2,14 @@
 
 This repository contains eight independent Python scripts for seasonal aerosol statistics, monthly meteorology and clustering of AERONET volume size distributions (VSDs). It starts from prepared files. It does not reconstruct the underlying data merges or include research records, figures or findings.
 
+## Related publication
+
+Namdari, S., Roychoudhury, C., Arellano, A. W., Robinson, E. S., Arellano, A. F., & Sorooshian, A. (2026). [Long-term remotely sensed aerosol climatology and volume size distribution regime classification in Tucson, Arizona](https://doi.org/10.1016/j.atmosenv.2026.122524). *Atmospheric Environment*, 122524. DOI `10.1016/j.atmosenv.2026.122524`.
+
+Please cite the paper when referring to the study. For a run of this code, also record the repository URL and commit.
+
+**Scope.** These scripts cover selected climatology and clustering analyses. The paper evaluated 2–10 components and adopted four across the three models. The scripts automatically select among 2–4. They omit the wider model comparison, trajectory analysis and upstream data preparation. See [differences from the paper](docs/methods.md#comparison-with-the-paper) before reproducing figures.
+
 ## Set up on Windows
 
 Open PowerShell in the repository. Use Python 3.11 (the local test interpreter was 3.11.5). These commands use the virtual environment directly, so no activation is required.
