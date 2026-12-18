@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# FIGURE 3
-# FINE AOD550 + COARSE AOD550 + FMF550 YEARLY TIME SERIES
-# Same season groups as current workflow
-# Highlights 2020, 2021, 2022
+# Figure 3. Fine and coarse AOD and fine-mode fraction at 550 nm by year
+# Tucson seasons: DJF, MAM, June, July–September and October–November.
+# Highlighted years: 2020–2022.
 # =========================================================
 
 import numpy as np
@@ -158,7 +157,7 @@ df = df.replace([np.inf, -np.inf], np.nan).dropna().copy()
 if FILTER_TOTAL_AOD:
     df = df[df["AOD_550"] <= AOD_MAX].copy()
 
-# daily median
+# Take the daily median before grouping by year and season.
 data = (
     df.set_index("Datetime")[["AOD_Fine_550", "AOD_Coarse_550", "FMF_550"]]
       .resample("D")

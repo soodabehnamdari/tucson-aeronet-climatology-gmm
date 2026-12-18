@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# FIGURE 2
-# AERONET AOD550 + AE YEARLY BOXPLOTS BY SEASON
-# Same season groups as current workflow
-# Highlights 2020, 2021, 2022
+# Figure 2. Yearly boxplots of AOD and the Ångström exponent by season
+# Tucson seasons: DJF, MAM, June, July–September and October–November.
+# Highlighted years: 2020–2022.
 # =========================================================
 
 import numpy as np

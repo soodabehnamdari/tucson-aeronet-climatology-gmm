@@ -99,11 +99,11 @@ NOTCH = True
 BOX_FACE   = "white"
 EDGE_CLR   = "black"
 MEDIAN_CLR = "#f0a500"
-FLIER_CLR  = "red"  # updated to use black points for outliers
+FLIER_CLR  = "red"  # Boxplot outliers
 FLIER_SZ   = 4.0
 YFMT_BOX   = "%.2f"
 
-# *** UPDATED: use AOD(550) and FMF(550) as metric names ***
+# Optical properties at 550 nm
 PER_METRIC_TRIM = {
     "AOD(550)": 0.05,
     "SSA(440)": 0.05,
@@ -112,7 +112,7 @@ PER_METRIC_TRIM = {
 }
 TRIM_OUTLIERS = True
 
-# Set global font sizes to 28 (except VSD bin x‑axis tick labels adjusted in plots)
+# Default text size for the full VSD figures
 plt.rcParams.update({
     "font.size": 28, "axes.labelsize": 28,
     "xtick.labelsize": 28, "ytick.labelsize": 28,
@@ -287,7 +287,7 @@ def plot_fig6(df: pd.DataFrame, r_vals, r_cols, out_png: Path, out_csv: Path):
         curves.append(np.nanmedian(X[m], axis=0))
     curves = np.array(curves)
 
-    # Sort clusters by peak height (just for nicer ordering)
+    # Plot the median VSDs in decreasing order of peak height.
     peak_heights = [c[np.argmax(c)] for c in curves]
     order = np.argsort(peak_heights)[::-1]  # highest first
 
@@ -763,7 +763,7 @@ def plot_vsd_before_after(df_with_clusters: pd.DataFrame, r_vals, r_cols, out_pn
     # x-axis tick labels = all bins (two decimal places)
     xticklabels = [f"{v:.2f}" for v in r_vals]
 
-    # Update rcParams for this figure: font sizes = 20 except xtick.labelsize remains smaller
+    # Use smaller labels for the closely spaced radius bins.
     plt.rcParams.update({
         "figure.dpi": 140, "savefig.dpi": 300,
         "axes.spines.top": False, "axes.spines.right": False,
@@ -837,7 +837,7 @@ def main():
             OUT_FIG6_CSV
         )
         df_out = df.copy()
-        # Labels are positional. Quality filtering can leave gaps in the index.
+        # Keep the row indices that remain after the Level 2 filters.
         df_out["ClusterPlot"] = pd.Series(labels_full, index=df_out.index).astype("float").round().astype("Int64")
 
     # Figures 7a–7c, 8, 8b

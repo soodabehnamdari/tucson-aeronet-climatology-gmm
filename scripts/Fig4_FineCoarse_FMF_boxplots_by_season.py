@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# FIGURE 4
-# FINE AOD550 + COARSE AOD550 + FMF550 YEARLY BOXPLOTS
-# Same season groups as current workflow
-# Highlights 2020, 2021, 2022
+# Figure 4. Yearly boxplots of fine and coarse AOD and fine-mode fraction at 550 nm
+# Tucson seasons: DJF, MAM, June, July–September and October–November.
+# Highlighted years: 2020–2022.
 # =========================================================
 
 import numpy as np

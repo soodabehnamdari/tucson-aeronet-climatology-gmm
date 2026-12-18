@@ -1,10 +1,6 @@
-# ==============================================================
-# Tucson monthly boxplots (ERA5 + MODIS) + AERONET PWV + PERSIANN TOTAL rain
-# Panels: Wind speed (from U/V) + Low cloud cover (ERA5), MODIS cloud fraction,
-#         T, RH, MSLP, PBLH, PWV, and PERSIANN total monthly precipitation.
-# Axis caps: MODIS CF 0–80%, Low Cloud 0–20%, RH 0–100%, PWV 0–5 cm, Rain 0–90 mm.
-# Fonts: enlarged globally.
-# ==============================================================
+# Tucson monthly climatology and annual trends
+# ERA5 meteorology, MODIS cloud fraction, AERONET water vapor
+# and monthly precipitation from PERSIANN-CDR.
 
 from pathlib import Path
 

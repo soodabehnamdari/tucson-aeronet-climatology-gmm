@@ -143,7 +143,7 @@ DEFAULT_TRIM_Q  = 0.00
 TRIM_OUTLIERS   = True
 
 # ---------------- GLOBAL FONT SIZES ----------------
-# All font sizes = 22, except VSD x-axis tick labels (handled inside plot_fig6).
+# Figure 6 sets its own radius labels.
 plt.rcParams.update({
     "font.size": 22,
     "axes.labelsize": 22,
@@ -383,7 +383,7 @@ def plot_fig6(
         curves_subset.append(np.nanmedian(X[sel], axis=0))
     curves_subset = np.array(curves_subset)
 
-    # 4) sort clusters by main peak height (subset domain)
+    # 4) Order the median curves by peak height within this mode.
     sort_key = []
     for c in curves_subset:
         pks = _peak_indices(c, order=1)
@@ -439,7 +439,7 @@ def plot_fig6(
     ax.set_ylabel(r"$\mathrm{dV(r)\,d\ln r^{-1}}\ (\mathrm{µm^{3}\ µm^{-2}})$")
     ax.set_ylim(bottom=0)
 
-# Real bin ticks (subset only) + 2 decimals
+# Label the measured radii for this mode.
     ax.set_xticks(r_vals_subset)
     ax.xaxis.set_major_formatter(FormatStrFormatter("%.2f"))
     ax.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
@@ -453,7 +453,7 @@ def plot_fig6(
 # Major grid only (visible on log-scale)
     ax.grid(which="major", axis="both", linestyle="--", linewidth=0.8, alpha=0.6)
 
-# Exception: VSD x-axis tick labels font size
+# Radius labels
     for t in ax.get_xticklabels():
         t.set_fontsize(19)
     ax.tick_params(axis="x", rotation=45)
@@ -752,7 +752,7 @@ def plot_fig8_time_of_day(df_with_clusters: pd.DataFrame, out_png: Path, out_csv
     print(out_table.to_string(index=False))
     print("✔ Saved Figure 8 CSV with cluster fractions and total row:", out_csv)
 
-    # Plot clusters only. Do NOT show the total row on the figure.
+    # Keep the overall fraction in the CSV and plot one bar per cluster.
     plot_df = out_table[out_table["Cluster"] != "All clustered rows"].copy()
 
     x = np.arange(len(plot_df))
@@ -1374,7 +1374,7 @@ def run_full_pipeline(
     else:
         required_bins = min(max(MIN_VSD_BINS_COARSE, 3), n_bins)
 
-    # Use the radius grid for this mode in Figure 6.
+    # Figure 6 uses the same bins as the fit.
     labels_full, K_used = plot_fig6(
         df,
         r_vals_subset=r_vals_full[mode_mask],

@@ -1,10 +1,8 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# FIGURE 5
-# FINE-MODE SIZE METRICS YEARLY TIME SERIES BY SEASON
-# Integrated fine volume + fine peak radius
-# Same season groups as current workflow
-# Highlights 2020, 2021, 2022
+# Figure 5. Fine-mode volume and peak radius by year and season
+# Tucson seasons: DJF, MAM, June, July–September and October–November.
+# Highlighted years: 2020–2022.
 # =========================================================
 
 import re

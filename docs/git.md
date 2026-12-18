@@ -1,38 +1,41 @@
-# Maintaining the repository
+# Keeping track of changes
 
-Run Git commands from the folder containing README.md. Git stores commits locally. Publishing requires a separate push.
+I keep the scripts and notes in Git and the observations and plots in separate folders. The commands below use PowerShell from the repository folder.
 
-## Before releasing
+## Before editing
 
-1. Confirm that these versions are cleared by collaborators and that code, method settings, file names and comments may be disclosed. Check data citations and redistribution terms. Choose a license only if authorized.
-2. Review `git ls-files` for the current inventory and `git log -p --all` for the entire history. Inspect author names and addresses with `git log --format=fuller`. Removing a file in a later commit does not remove it from older commits.
-3. Check the author identity with `git var GIT_AUTHOR_IDENT`. To attribute future commits, set `git config user.name "Your name"` and `git config user.email "Your GitHub noreply address"` using your actual details. This leaves earlier authors unchanged.
-4. Keep data, figure exports, notebooks, logs and credentials outside version control. Check exclusions with `git check-ignore -v data/example.xlsx results/full/example.csv`. The ignore list allows only selected paths. It cannot prevent sensitive content in a tracked script.
-
-## First publication, only after approval
-
-Create an empty repository in the intended GitHub account. Leave the initial README, license and ignore options unchecked. Choose private visibility for a restricted review or public only after clearance. Replace OWNER and REPO below.
-
-```powershell
-git remote add origin https://github.com/OWNER/REPO.git
-git remote -v
-git push -u origin main
-```
-
-The first command records the destination. The second lets you verify it. The third uploads the main branch and sets its upstream. Authenticate through the Git credential prompt. Never put a token in the URL. Check the uploaded file list and visibility on GitHub.
-
-## Routine changes
+Start with `git status --short`. If it lists files, review those changes before switching branches. With a clean working directory, start a branch for the change.
 
 ```powershell
 git switch main
 git pull --ff-only
-git switch -c improve-documentation
-git status --short
-git diff
-git add README.md
-git diff --cached
-git commit -m "Clarify required input columns"
-git push -u origin improve-documentation
+git switch -c clarify-vsd-inputs
 ```
 
-After connecting to GitHub, pull updates before starting. The fast-forward option stops if histories diverge. A branch keeps revisions separate. Status lists changes, diff shows unstaged edits, add stages the named file and the cached diff previews the commit. Commit records a local snapshot. Push shares the branch for a pull request. Run the tests before merging. Use `git log --oneline` to find a commit and `git revert HASH` to undo it with a new commit. Avoid force pushes on shared branches.
+The pull updates the local copy of `main`. If the local and remote histories have diverged, it stops so you can check what changed.
+
+## Reviewing a change
+
+For example, after editing the description of the VSD bins, check the difference and stage just that file.
+
+```powershell
+git diff -- docs/methods.md
+git add docs/methods.md
+git diff --cached
+git var GIT_AUTHOR_IDENT
+```
+
+The staged diff shows what will go into the commit. The last command shows the name and email that will be visible in the public history.
+
+Keep workbooks, notebooks, plots, logs and credentials out of commits. Check that Git ignores local files with `git check-ignore -v data/example.xlsx results/full/example.csv`. Also read the staged lines for local paths or private information. The ignore rules only check filenames.
+
+## Saving and sharing the edit
+
+```powershell
+git commit -m "Describe the radius bins used for VSD clustering"
+git push -u origin clarify-vsd-inputs
+```
+
+The commit records the edit locally. The push sends the branch to GitHub, where you can open a pull request. For changes to the analysis, run the [tests](../README.md#running-the-scripts) and compare the affected outputs before merging.
+
+Use `git log --oneline` to find a revision. To undo a shared change, use `git revert HASH` with its commit ID. Earlier versions remain in the history. If a credential was exposed, revoke it immediately.

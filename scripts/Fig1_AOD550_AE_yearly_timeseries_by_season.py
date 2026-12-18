@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 # =========================================================
-# FIGURE 1
-# AERONET AOD550 + AE YEARLY TIME SERIES BY SEASON
-# Same season groups as current workflow
-# Highlights 2020, 2021, 2022
+# Figure 1. AOD at 550 nm and the 440–870 nm Ångström exponent by year and season
+# Tucson seasons: DJF, MAM, June, July–September and October–November.
+# Highlighted years: 2020–2022.
 # =========================================================
 
 import numpy as np
@@ -141,7 +140,7 @@ data = data[(data[AOD440] >= AOD_MIN) & (data[AOD440] <= AOD_MAX)].copy()
 # AOD(550) from AOD(440) and AE(440-870)
 data["AOD_550nm"] = data[AOD440] * (550 / 440) ** (-data[AE_COL])
 
-# daily median
+# Take the daily median before grouping by year and season.
 data = (
     data.set_index("Datetime")
         [[AE_COL, "AOD_550nm"]]
