@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-AERONET VSD clustering and optical-property analysis (clean rewritten script)
+AERONET VSD clustering and optical-property analysis
 
 Functionality:
 - Read merged AERONET–MERRA-2 file (Excel)
@@ -142,7 +142,7 @@ PER_METRIC_TRIM = {
 DEFAULT_TRIM_Q  = 0.00
 TRIM_OUTLIERS   = True
 
-# ---------------- GLOBAL FONT SIZES (REQUESTED) ----------------
+# ---------------- GLOBAL FONT SIZES ----------------
 # All font sizes = 22, except VSD x-axis tick labels (handled inside plot_fig6).
 plt.rcParams.update({
     "font.size": 22,
@@ -156,7 +156,7 @@ plt.rcParams.update({
 COLOR_CYCLE = [
     "#E69F00",  # C1
     "#0072B2",  # C2
-    "#4CAF50",  # C3 (lighter green, requested)
+    "#4CAF50",  # C3 (lighter green)
     "#CC79A7",  # C4
     "#D55E00",  # C5
     "#56B4E9",  # C6
@@ -352,16 +352,7 @@ def plot_fig6(
     required_bins: int,
 ):
     """
-    Cluster VSD using only the subset of VSD bins (fine or coarse),
-    and plot on ONLY that subset grid (no padding to full bins).
-
-    Requested updates:
-    - No minor ticks on x-axis
-    - x-axis and y-axis show 2 decimals
-    - y-axis label non-italic (upright math)
-    - Cluster 3 color lighter green (#4CAF50)
-    - Legend labels C1, C2, ...
-    - Font sizes all 20, EXCEPT VSD x-tick labels (kept smaller inside)
+    Fit the selected mode and plot cluster medians on its native radius grid.
     """
 
     # 1) VSD matrix for this mode
@@ -405,7 +396,7 @@ def plot_fig6(
     # 5) plot (subset only)
     fig, ax = plt.subplots(figsize=(7.6, 5.8))
 
-    # Cluster 3 color updated (only that entry changed)
+    # Cluster colors for Figure 6
     color_cycle = ["#E69F00", "#0072B2", "#4CAF50",
                    "#CC79A7", "#D55E00", "#56B4E9"]
 
@@ -444,7 +435,7 @@ def plot_fig6(
     ax.set_xlim(float(np.nanmin(r_vals_subset)), float(np.nanmax(r_vals_subset)))
     ax.set_xlabel("Radius (µm)")
 
-# Non-italic (upright) y-label requested
+# Non-italic (upright) y-label
     ax.set_ylabel(r"$\mathrm{dV(r)\,d\ln r^{-1}}\ (\mathrm{µm^{3}\ µm^{-2}})$")
     ax.set_ylim(bottom=0)
 
@@ -453,7 +444,7 @@ def plot_fig6(
     ax.xaxis.set_major_formatter(FormatStrFormatter("%.2f"))
     ax.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
 
-# Remove minor ticks (explicitly requested)
+# Remove minor ticks
     ax.minorticks_off()
 
 # Ensure grid is drawn BELOW data (critical)
@@ -575,7 +566,7 @@ def plot_fig7a_stacked(df_with_clusters: pd.DataFrame, out_png: Path, out_csv: P
     print("✔ Wrote Figure 7a cluster info:", txt)
 
 # ==============================================================
-# NEW: FIGURE 7a-FRACTION (per-cluster species fractions)
+# FIGURE 7a-FRACTION (per-cluster species fractions)
 # ==============================================================
 
 def plot_fig7a_fraction(df_with_clusters: pd.DataFrame, out_png: Path, out_csv: Path):
@@ -818,7 +809,7 @@ def plot_fig8_time_of_day(df_with_clusters: pd.DataFrame, out_png: Path, out_csv
     print("✔ Wrote Figure 8 cluster list:", side_txt)
 
 
-# ---------------- Figure 7b: Seasonal occurrence fraction (UPDATED) ----------------
+# ---------------- Figure 7b: Seasonal occurrence fraction ----------------
 def _month_to_season(m: int) -> str:
     if m in (12, 1, 2):
         return "Winter (DJF)"
@@ -1383,7 +1374,7 @@ def run_full_pipeline(
     else:
         required_bins = min(max(MIN_VSD_BINS_COARSE, 3), n_bins)
 
-    # IMPORTANT: Figure 6 uses only subset radius bins (requested)
+    # Use the radius grid for this mode in Figure 6.
     labels_full, K_used = plot_fig6(
         df,
         r_vals_subset=r_vals_full[mode_mask],
@@ -1409,7 +1400,7 @@ def run_full_pipeline(
     # Figure 8 – Time-of-day composition
     plot_fig8_time_of_day(df_tmp, out_png=out8, out_csv=out8.with_suffix(".csv"))
 
-    # Figure 7b (UPDATED) – Seasonal occurrence fraction
+    # Figure 7b – Seasonal occurrence fraction
     plot_cluster_fraction_by_season(df_tmp, out_png=outs, out_csv=outs.with_suffix(".csv"))
 
     # Figure 7c – Boxplots

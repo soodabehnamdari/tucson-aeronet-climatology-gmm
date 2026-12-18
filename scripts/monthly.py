@@ -132,7 +132,7 @@ def read_aeronet_pwv_minutely(aeronet_dir: Path, include_lev15=False, bin_min=10
     return out
 
 # ---------- Load ERA5 ----------
-# Adjust 'lcc' value below if your low-cloud column has a different name.
+# Map the ERA5 low-cloud field to the input column name.
 COLS = {
     "t2m":"T2M_C",          # °C
     "rh2m":"RH2M_pct",      # %

@@ -26,7 +26,7 @@ KEEP_ONLY_L2 = True
 BAD = {-999, -9999, -999.0, -9999.0}
 
 AOD_MAX = 0.50
-FILTER_TOTAL_AOD = False   # set True if you want to remove very high-loading days
+FILTER_TOTAL_AOD = False   # Optional upper limit for high-AOD days
 
 MIN_DAYS_ALL    = 20
 MIN_DAYS_SEASON = 8

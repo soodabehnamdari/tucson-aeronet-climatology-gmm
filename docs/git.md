@@ -6,7 +6,7 @@ Run Git commands from the folder containing README.md. Git stores commits locall
 
 1. Confirm that these versions are cleared by collaborators and that code, method settings, file names and comments may be disclosed. Check data citations and redistribution terms. Choose a license only if authorized.
 2. Review `git ls-files` for the current inventory and `git log -p --all` for the entire history. Inspect author names and addresses with `git log --format=fuller`. Removing a file in a later commit does not remove it from older commits.
-3. This checkout uses a local placeholder author. To attribute future commits, set `git config user.name "Your name"` and `git config user.email "Your GitHub noreply address"` using your actual details. This leaves earlier authors unchanged.
+3. Check the author identity with `git var GIT_AUTHOR_IDENT`. To attribute future commits, set `git config user.name "Your name"` and `git config user.email "Your GitHub noreply address"` using your actual details. This leaves earlier authors unchanged.
 4. Keep data, figure exports, notebooks, logs and credentials outside version control. Check exclusions with `git check-ignore -v data/example.xlsx results/full/example.csv`. The ignore list allows only selected paths. It cannot prevent sensitive content in a tracked script.
 
 ## First publication, only after approval
