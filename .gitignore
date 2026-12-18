@@ -1,0 +1,17 @@
+# Only reviewed source and documentation belong in this repository.
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/scripts/
+!/tests/
+!/docs/
+/scripts/*
+!/scripts/*.py
+/tests/*
+!/tests/test_*.py
+/docs/*
+!/docs/*.md
+**/__pycache__/
+*.pyc
+.env*
