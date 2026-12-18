@@ -837,7 +837,8 @@ def main():
             OUT_FIG6_CSV
         )
         df_out = df.copy()
-        df_out["ClusterPlot"] = pd.Series(labels_full).astype("float").round().astype("Int64")
+        # Labels are positional. Quality filtering can leave gaps in the index.
+        df_out["ClusterPlot"] = pd.Series(labels_full, index=df_out.index).astype("float").round().astype("Int64")
 
     # Figures 7a–7c, 8, 8b
     plot_fig7a_stacked(df_out, out_png=OUT_FIG7A, out_csv=OUT_FIG7A_CSV)

@@ -1,5 +1,6 @@
 """Synthetic checks with no research records."""
 import unittest
+from unittest.mock import patch, DEFAULT
 from pathlib import Path
 import ast
 import numpy as np
@@ -8,6 +9,20 @@ from scripts import full, split
 
 
 class Models(unittest.TestCase):
+    def test_full_label_alignment(self):
+        for flags in ([1, 1], [1, 0, 1]):
+            with patch.multiple(full, _read_any=DEFAULT, compute_aod_fmf_550=DEFAULT,
+                                _detect_vsd_cols=DEFAULT, plot_fig6=DEFAULT,
+                                plot_fig7a_stacked=DEFAULT, plot_fig8_time_of_day=DEFAULT,
+                                plot_seasonal_composition=DEFAULT, resolve_factors=DEFAULT,
+                                plot_vsd_before_after=DEFAULT) as mocks:
+                mocks["_read_any"].return_value = pd.DataFrame({"If_AOD_is_L2": flags})
+                mocks["_detect_vsd_cols"].return_value = ([], [])
+                mocks["plot_fig6"].return_value = (np.array([2., 1.]), 2)
+                mocks["resolve_factors"].return_value = {}
+                result = full.main()
+                self.assertEqual(result["ClusterPlot"].tolist(), [2, 1])
+
     def test_all_scripts_parse(self):
         for source in Path("scripts").glob("*.py"):
             ast.parse(source.read_text(encoding="utf8"))
