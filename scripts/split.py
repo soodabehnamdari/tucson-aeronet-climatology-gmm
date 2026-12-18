@@ -765,7 +765,7 @@ def plot_fig8_time_of_day(df_with_clusters: pd.DataFrame, out_png: Path, out_csv
     plot_df = out_table[out_table["Cluster"] != "All clustered rows"].copy()
 
     x = np.arange(len(plot_df))
-    fig, ax = plt.subplots(figsize=(4, 5.8))
+    fig, ax = plt.subplots(figsize=(8, 5.8))
 
     before_vals = plot_df["Before 12 Fraction"].to_numpy(dtype=float)
     after_vals = plot_df["After 12 Fraction"].to_numpy(dtype=float)
@@ -799,7 +799,7 @@ def plot_fig8_time_of_day(df_with_clusters: pd.DataFrame, out_png: Path, out_csv
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
 
-    # No legend and no bar labels to save space.
+    # Reserve space for the local-time legend outside the bars.
     fig.tight_layout()
     fig.savefig(out_png, bbox_inches="tight")
     plt.close(fig)
