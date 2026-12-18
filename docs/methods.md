@@ -36,6 +36,8 @@ The workflow uses 10-minute water vapor bins with a 0–8 cm range, requires 12 
 
 The full workflow reuses ClusterPlot or Cluster when supplied. Check the console for the GMM+BIC fitting message if a fresh fit is intended. For newly fitted labels, the port explicitly uses the filtered row index to avoid pandas realigning positional labels. This is equivalent on the checked workbook, where both quality flags are 1 throughout. On other workbooks that drop rows it can correct previously misaligned assignments. Review any such comparison independently.
 
-Both GMM entry points ran on the local merged workbook before this index safeguard. The split boxplots produced a Matplotlib tight-layout warning. Inspect the rendered panels for clipping. The five seasonal figures and monthly workflow have not been validated end to end.
+On 18 December 2026 all eight scripts completed with the local prepared inputs and the Agg plotting backend. Validation redirected file paths and reused copies of identical Excel reads. All seven climatology images and 21 GMM images were reviewed in thumbnail sheets. The split boxplots now use a two-by-two layout with explicit spacing. Figure 8b uses a wider canvas and three decimal places on the vertical axis. The split time-of-day bars include a legend.
+
+All 19 GMM CSV exports matched the initial run byte for byte after the index and plotting changes. The seasonal scripts issue a display warning when calling show() on Agg after saving their files. This comparison checks repeatability on these inputs, not agreement with independent reference results or a manuscript.
 
 The prepared inputs are private dependencies. The scripts alone do not establish download versions, merge tolerances or the upstream processing history. Record those details, attribution requirements and reference output versions with the release. No numerical findings are supplied here.

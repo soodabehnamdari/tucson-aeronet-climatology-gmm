@@ -788,6 +788,7 @@ def plot_fig8_time_of_day(df_with_clusters: pd.DataFrame, out_png: Path, out_csv
 
     ax.set_xticks(x)
     ax.set_xticklabels(plot_df["Cluster"].tolist())
+    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1), frameon=False, fontsize=15)
     ax.tick_params(axis="x", labelsize=18)
 
     ax.set_xlabel("Cluster")
@@ -1063,7 +1064,7 @@ def plot_cluster_boxplots(
         raise RuntimeError("No factors found to plot in boxplots.")
 
     n = len(metrics)
-    ncols = min(3, n)
+    ncols = 2 if n == 4 else min(3, n)
     nrows = math.ceil(n / ncols)
 
     fig = plt.figure(figsize=(5.8 * ncols, 5.4 * nrows))
@@ -1159,7 +1160,7 @@ def plot_cluster_boxplots(
         r, c = divmod(j, ncols)
         axes[r][c].set_visible(False)
 
-    plt.tight_layout()
+    # GridSpec sets the panel spacing. tight_layout conflicts with spacer columns.
     out_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close()

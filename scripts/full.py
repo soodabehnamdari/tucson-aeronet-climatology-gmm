@@ -569,7 +569,7 @@ def plot_seasonal_composition(df: pd.DataFrame, out_png: Path, out_csv: Path):
     frac_df_pivot = frac_df.pivot(index="Season", columns="Cluster", values="Fraction").fillna(0.0)
     frac_df_pivot.to_csv(out_csv)
 
-    fig, ax = plt.subplots(figsize=(5.6, 7.2))
+    fig, ax = plt.subplots(figsize=(8, 7.2))
     x = np.arange(len(season_list))
     bottom = np.zeros(len(season_list))
     colors = [
@@ -771,7 +771,7 @@ def plot_vsd_before_after(df_with_clusters: pd.DataFrame, r_vals, r_cols, out_pn
         "font.size": 28, "axes.labelsize": 28,
         "xtick.labelsize": 16, "ytick.labelsize": 28,
     })
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5), sharex=True, sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(20, 7), sharex=True, sharey=True)
     colors = {"Before 12 (local)": COLOR_BEFORE, "After 12 (local)": COLOR_AFTER}
 
     for ax, label in zip(axes, med.index):
@@ -785,12 +785,12 @@ def plot_vsd_before_after(df_with_clusters: pd.DataFrame, r_vals, r_cols, out_pn
         ax.set_xticks(r_vals)
         ax.set_xticklabels(xticklabels, rotation=45, ha="right")
         # Keep xtick labels smaller for VSD bins
-        ax.tick_params(axis='x', labelsize=23)
+        ax.tick_params(axis='x', labelsize=14)
 
     axes[0].set_ylabel(r"$\mathrm{dV(r)\,d\ln r^{-1}}\ (\mu m^{3}\ \mu m^{-2})$")
     for ax in axes:
         ax.set_ylim(bottom=0)
-        ax.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
+        ax.yaxis.set_major_formatter(FormatStrFormatter("%.3f"))
 
     fig.suptitle("Median VSD — Before vs After 12:00 ", fontsize=28)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
